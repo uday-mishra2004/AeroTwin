@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AeroTwin | Heat conduction demo</title>
+<style>
+  :root { color-scheme:light; font-family:system-ui,sans-serif; color:#152a3b; background:#f2f6f5; }
+  body { margin:0; }
+  main { max-width:880px; margin:auto; padding:36px 20px; }
+  h1 { font-size:clamp(2rem, 6vw, 3.5rem); line-height:1.05; margin:.25em 0; }
+  p { line-height:1.55; }
+  .plot { background:white; border:1px solid #cbdad8; border-radius:12px; padding:20px; }
+  .controls { display:grid; grid-template-columns:auto 1fr 3em; align-items:center; gap:12px; margin-bottom:12px; }
+  input { width:100%; accent-color:#007f78; }
+  svg { display:block; width:100%; height:auto; }
+  .legend { display:flex; flex-wrap:wrap; gap:18px; margin-top:10px; font-size:.95rem; }
+  .legend span::before { content:""; display:inline-block; width:24px; margin-right:6px; vertical-align:middle; border-top:3px solid var(--color); }
+  .legend span:nth-child(2)::before { border-top-style:dotted; }
+  .legend span:nth-child(3)::before { border-top-style:dashed; }
+  #readout { margin-bottom:0; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body><main>
+<p>Uday Mishra · Infotact Solutions</p>
+<h1>AeroTwin</h1>
+<p>Watch heat diffuse along a one-dimensional rod. Move the time slider to compare the two trained networks with the analytical solution. Interior temperature labels end at t = 0.25.</p>
+<section class="plot" aria-label="Temperature profile">
+  <div class="controls">
+    <label for="time">Time</label><input id="time" type="range" min="0" max="1" step="0.01" value="0.50">
+    <output id="time-value" for="time">0.50</output>
+  </div>
+  <svg viewBox="0 0 760 368" role="img" aria-label="Normalized temperature against normalized rod position">
+    <g id="axes" fill="#152a3b" font-size="14"></g>
+    <polyline id="exact" fill="none" stroke="#152a3b" stroke-width="3"/>
+    <polyline id="baseline" fill="none" stroke="#c65d30" stroke-width="3" stroke-dasharray="2 5"/>
+    <polyline id="pinn" fill="none" stroke="#007f78" stroke-width="3" stroke-dasharray="9 5"/>
+  </svg>
+  <div class="legend">
+    <span style="--color:#152a3b">Analytical</span><span style="--color:#c65d30">Baseline</span><span style="--color:#007f78">PINN</span>
+  </div>
+  <p id="readout" aria-live="polite"></p>
+</section>
+<p>The rod starts with its highest temperature at the center, while both ends are held at zero normalized temperature. The browser evaluates the exported neural-network weights locally.</p>
+</main>
+<script>
+const models = __MODEL_WEIGHTS__;
+const time = document.getElementById("time");
+const xPixel = x => 72 + x * 664;
+const yPixel = u => 25 + (1.08 - u) * 250;
+const exact = (x, t) => Math.sin(Math.PI * x) * Math.exp(-0.1 * Math.PI ** 2 * t);
+function predict(layers, x, t) {
+  let values = [2 * x - 1, 2 * t - 1];
+  for (const [index, layer] of layers.entries()) {
+    const isOutput = index === layers.length - 1;
+    values = layer.weight.map((row, i) => {
+      const total = row.reduce((sum, coefficient, j) => sum + coefficient * values[j], layer.bias[i]);
+      return isOutput ? total : Math.tanh(total);
+    });
+  }
+  return values[0];
+}
+const xValues = Array.from({ length:101 }, (_, i) => i / 100);
+const axes = document.getElementById("axes");
+const line = (x1, y1, x2, y2, color) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}"/>`;
+for (const value of [0, 0.25, 0.50, 0.75, 1]) {
+  axes.innerHTML += line(72, yPixel(value), 736, yPixel(value), "#dce7e6");
+  axes.innerHTML += `<text text-anchor="end" x="62" y="${yPixel(value) + 5}">${value.toFixed(2)}</text>`;
+  axes.innerHTML += `<text text-anchor="middle" x="${xPixel(value)}" y="326">${value.toFixed(2)}</text>`;
+}
+axes.innerHTML += line(72, 25, 72, 306, "#78918e") + line(72, 306, 736, 306, "#78918e");
+axes.innerHTML += '<text x="404" y="359" text-anchor="middle">Normalized rod position x</text><text transform="translate(15 165) rotate(-90)" text-anchor="middle">Temperature</text>';
+function render() {
+  const t = Number(time.value);
+  document.getElementById("time-value").value = t.toFixed(2);
+  const series = [
+    ["exact", x => exact(x, t)],
+    ["baseline", x => predict(models.Baseline, x, t)],
+    ["pinn", x => predict(models.PINN, x, t)],
+  ];
+  for (const [id, fn] of series) {
+    const points = xValues.map(x => `${xPixel(x).toFixed(2)},${yPixel(fn(x)).toFixed(2)}`);
+    document.getElementById(id).setAttribute("points", points.join(" "));
+  }
+  const values = series.map(([, fn]) => fn(0.5).toFixed(4));
+  document.getElementById("readout").textContent =
+    `At the center (x = 0.50) · Analytical ${values[0]} · Baseline ${values[1]} · PINN ${values[2]}`;
+}
+time.addEventListener("input", render);
+render();
+</script></body></html>
+
