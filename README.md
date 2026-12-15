@@ -2,14 +2,13 @@
 
 **Uday Mishra · Data Associate L1 Intern · Infotact Solutions**
 
-A physics-informed neural network (PINN) for transient heat conduction along a 1D rod. The experiment asks whether the heat equation helps predict interior temperatures after the last interior temperature label.
-
+A Physics-Informed Neural Network (PINN) designed to model transient heat conduction in a 1D rod. The experiment explores how incorporating the heat equation can improve predictions of internal temperatures beyond the last available temperature measurement.
 ## Open the project
 
-- `AeroTwin_Report.pdf` explains the experiment, figures and results.
-- `AeroTwin_Presentation.pptx` presents the setup, training and conclusions.
-- `demo.html` runs offline. Move the slider to compare the analytical, baseline and PINN profiles. The two networks run inference in the browser using their exported weights.
-- `results/metrics.csv` contains the full and late-time test results. The remaining CSVs contain the training labels, EDA summary, training history and pointwise test predictions.
+- `AeroTwin_Report.pdf` provides a detailed overview of the experiment, including visualizations and key findings.
+- `AeroTwin_Presentation.pptx` highlights the project setup, model training process, and final conclusions.
+- `demo.html` allows users to explore the project offline. Use the slider to compare analytical, baseline, and PINN temperature profiles. Both models perform predictions directly in the browser using pre-exported weights.
+- `results/metrics.csv` presents the complete and late-time testing results. Other CSV files include training data, EDA summaries, model training history, and point-by-point test predictions.
 
 ## Reproduce the experiment
 
