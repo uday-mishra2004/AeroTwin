@@ -39,11 +39,13 @@ Temperature labels are provided within the first quarter of the time interval, w
 Model performance is evaluated on a held-out 60 × 60 interior grid, with additional evaluation on a late-time slice containing 2,700 points. This setup helps assess prediction accuracy beyond the limited labeled training region.
 
 The experiment uses a synthetic dataset with a known thermal diffusivity coefficient, making the results reproducible and the comparison consistent. Applying this approach to real-world experimental measurements or multidimensional heat-transfer problems would require additional modeling and independent validation.
-## Demo walkthrough
+## Demo Walkthrough
 
-1. Start at `t = 0.10`. Point out the hottest part of the rod and the cold endpoints.
-2. Move to `t = 0.50` and then `t = 0.90`. Compare the curves and read the three center temperatures.
-3. Show the late-time RMSE and PDE residual RMSE in the report. The first measures agreement with reference temperatures, and the second measures agreement with the equation.
+1. Start at `t = 0.10` and highlight the temperature distribution along the rod, identifying the hottest region at the center and the cold endpoints.
+
+2. Gradually move the slider to `t = 0.50` and `t = 0.90`. Compare the temperature curves at each stage and observe how the center temperature decreases over time.
+
+3. Finally, present the late-time RMSE and PDE Residual RMSE values from the report. Explain that RMSE measures how closely the predicted temperatures match the reference solution, while PDE Residual RMSE indicates how accurately the model satisfies the heat equation.
 
 Reference: [Raissi, Perdikaris & Karniadakis (2019), Journal of Computational Physics](https://doi.org/10.1016/j.jcp.2018.10.045).
 
