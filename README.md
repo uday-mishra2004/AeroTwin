@@ -41,11 +41,21 @@ Model performance is evaluated on a held-out 60 × 60 interior grid, with additi
 The experiment uses a synthetic dataset with a known thermal diffusivity coefficient, making the results reproducible and the comparison consistent. Applying this approach to real-world experimental measurements or multidimensional heat-transfer problems would require additional modeling and independent validation.
 ## Demo Walkthrough
 
-1. Start at `t = 0.10` and highlight the temperature distribution along the rod, identifying the hottest region at the center and the cold endpoints.
+1. **Initial Temperature Distribution (`t = 0.10`)**
 
-2. Gradually move the slider to `t = 0.50` and `t = 0.90`. Compare the temperature curves at each stage and observe how the center temperature decreases over time.
+   Start the demonstration at `t = 0.10`. Explain how the temperature is distributed along the rod at this initial stage. Point out that the center of the rod has the highest temperature, while both endpoints remain at zero temperature due to the fixed boundary conditions. This helps us understand how heat is initially distributed throughout the rod.
 
-3. Finally, present the late-time RMSE and PDE Residual RMSE values from the report. Explain that RMSE measures how closely the predicted temperatures match the reference solution, while PDE Residual RMSE indicates how accurately the model satisfies the heat equation.
+2. **Temperature Changes Over Time (`t = 0.50` and `t = 0.90`)**
+
+   Gradually move the time slider to `t = 0.50` and then to `t = 0.90`. Compare the temperature curves at these different time points. Explain how heat gradually spreads from the hotter central region towards the colder ends. As time increases, the center temperature decreases, and the overall temperature distribution becomes smoother. This demonstrates how the heat equation describes the process of heat diffusion over time.
+
+3. **Model Performance and Error Analysis**
+
+   Finally, open the project report and present the late-time RMSE and PDE Residual RMSE values. Explain that RMSE (Root Mean Square Error) measures the difference between the model's predicted temperatures and the analytical reference solution. A lower RMSE indicates that the predictions are closer to the reference values.
+
+   Similarly, PDE Residual RMSE measures how accurately the Physics-Informed Neural Network (PINN) satisfies the heat equation during training. A lower residual indicates better agreement with the governing physical equation.
+
+   Together, these two measurements help evaluate both the prediction accuracy and the physical consistency of the model.
 
 Reference: [Raissi, Perdikaris & Karniadakis (2019), Journal of Computational Physics](https://doi.org/10.1016/j.jcp.2018.10.045).
 
