@@ -39,12 +39,9 @@ Temperature labels are provided within the first quarter of the time interval, w
 Model performance is evaluated on a held-out 60 × 60 interior grid, with additional evaluation on a late-time slice containing 2,700 points. This setup helps assess prediction accuracy beyond the limited labeled training region.
 
 The experiment uses a synthetic dataset with a known thermal diffusivity coefficient, making the results reproducible and the comparison consistent. Applying this approach to real-world experimental measurements or multidimensional heat-transfer problems would require additional modeling and independent validation.
-## Demo Walkthrough
+### 1. Initial Temperature Distribution (`t = 0.10`)
 
-1. **Initial Temperature Distribution (`t = 0.10`)**
-
-   Start the demonstration at `t = 0.10`. Explain how the temperature is distributed along the rod at this initial stage. Point out that the center of the rod has the highest temperature, while both endpoints remain at zero temperature due to the fixed boundary conditions. This helps us understand how heat is initially distributed throughout the rod.
-
+Begin the demonstration by setting the time slider to `t = 0.10`. At this stage, explain how heat is distributed across the entire rod. As we can observe in the temperature graph, the middle portion of the rod has the highest temperature, while the temperature gradually decreases as we move towards both ends. The endpoints remain at zero temperature because fixed boundary conditions are applied there. This temperature pattern shows that most of the heat is concentrated around the center of the rod during the initial stage. By observing this curve, we can understand how heat is distributed from the middle towards the colder boundaries. This also provides a starting point for comparing how the temperature changes as time progresses.
 2. **Temperature Changes Over Time (`t = 0.50` and `t = 0.90`)**
 
    Gradually move the time slider to `t = 0.50` and then to `t = 0.90`. Compare the temperature curves at these different time points. Explain how heat gradually spreads from the hotter central region towards the colder ends. As time increases, the center temperature decreases, and the overall temperature distribution becomes smoother. This demonstrates how the heat equation describes the process of heat diffusion over time.
