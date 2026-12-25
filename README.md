@@ -2,7 +2,11 @@
 
 **Uday Mishra · Data Associate L1 Intern · Infotact Solutions**
 
-A Physics-Informed Neural Network (PINN) designed to model transient heat conduction in a 1D rod. The experiment explores how incorporating the heat equation can improve predictions of internal temperatures beyond the last available temperature measurement.
+AeroTwin is a Physics-Informed Neural Network (PINN) project developed to model transient heat conduction in a one-dimensional (1D) rod. The project combines deep learning with the fundamental heat equation to predict temperature distribution over time.
+
+It compares three approaches: Analytical Solution, Baseline Neural Network, and Physics-Informed Neural Network (PINN). By incorporating physical laws into the neural network's training process, the project aims to improve prediction accuracy and ensure physically consistent results, particularly beyond the last available temperature measurement.
+
+The project also includes an interactive visualization to observe temperature changes over time and analyze model performance using RMSE and PDE Residual RMSE.
 ## Explore the AeroTwin Project
 
 The AeroTwin project includes several important files that provide a complete understanding of the experiment, from its initial methodology and model development to training, evaluation, and interactive visualization. Each file serves a specific purpose and helps explain how the Physics-Informed Neural Network (PINN) performs compared to the baseline model and the analytical solution.
