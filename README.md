@@ -84,14 +84,14 @@ At this stage, the temperature difference between the center and the endpoints i
 
 ### 3. Model Performance and Error Analysis
 
-Finally, we will evaluate the overall performance of our Physics-Informed Neural Network (PINN) model by opening the project report and examining two important performance metrics: **Late-Time RMSE and PDE Residual RMSE**.
+Now, let's evaluate the performance of our Physics-Informed Neural Network (PINN) model using two important metrics: **Late-Time RMSE and PDE Residual RMSE**, which are available in our project report.
 
-First, let's understand Late-Time RMSE. RMSE stands for Root Mean Square Error. It measures the difference between the temperature values predicted by our PINN model and the actual temperature values obtained from the analytical reference solution. In simple words, it tells us how close our model's predictions are to the expected results at a later stage of the simulation. A lower RMSE value means that the predicted temperature distribution is closer to the analytical solution, indicating better prediction accuracy.
+First, let's discuss **Late-Time RMSE**. RMSE stands for Root Mean Square Error. It measures the difference between the temperature predictions made by our PINN model and the analytical reference solution at later simulation times. In simple terms, it tells us how accurately our model predicts the future temperature distribution. A lower RMSE value indicates better prediction accuracy.
 
-Next, we have PDE Residual RMSE. PDE stands for Partial Differential Equation. In our project, the governing equation is the one-dimensional heat equation. PDE Residual RMSE measures how well our PINN model follows this heat equation. It checks whether the predicted temperature values satisfy the physical laws of heat transfer. A lower PDE Residual RMSE indicates that the model is following the governing physical equation more accurately.
+Next is **PDE Residual RMSE**. PDE stands for Partial Differential Equation. In our project, the governing equation is the one-dimensional heat equation. This metric measures how accurately our PINN model follows the heat equation and satisfies the physical laws of heat conduction. A lower PDE Residual RMSE indicates better physical consistency.
 
-Now, both these metrics are important because prediction accuracy alone is not sufficient for a Physics-Informed Neural Network. The model must not only produce accurate temperature predictions but also maintain consistency with the underlying physics.
+Both metrics are important for evaluating a Physics-Informed Neural Network. The model should not only make accurate temperature predictions but should also follow the underlying physical laws.
 
-Therefore, Late-Time RMSE helps us evaluate the accuracy of the model, while PDE Residual RMSE helps us evaluate its physical consistency. By considering both values together, we can better understand the reliability and overall performance of our PINN model.
+**To conclude**, Late-Time RMSE measures prediction accuracy, while PDE Residual RMSE measures physical consistency. Together, these two metrics help us understand how reliable and effective our PINN model is in predicting heat transfer.
 Reference: [Raissi, Perdikaris & Karniadakis (2019), Journal of Computational Physics](https://doi.org/10.1016/j.jcp.2018.10.045).
 
