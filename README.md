@@ -12,10 +12,12 @@ The project also includes an interactive visualization to observe temperature ch
 The AeroTwin project includes several important files that provide a complete understanding of the experiment, from its initial methodology and model development to training, evaluation, and interactive visualization. Each file serves a specific purpose and helps explain how the Physics-Informed Neural Network (PINN) performs compared to the baseline model and the analytical solution.
 
 ### 1. AeroTwin_Report.pdf
-This report provides a comprehensive explanation of the entire experiment. It covers the problem statement, objectives, methodology, experimental setup, data preparation, model architecture, training process, and evaluation techniques. It also includes graphical visualizations, performance comparisons, and key findings. The report helps understand how the models were developed, how they perform, and how accurately they predict temperature distribution over time.
+
+This report explains the complete AeroTwin experiment, including the problem statement, objectives, methodology, data preparation, model architecture, and training process. It also covers model evaluation, performance metrics, graphical visualizations, and comparisons between different approaches. The report provides a clear understanding of how the PINN model was developed and how effectively it predicts temperature distribution over time.
 
 ### 2. AeroTwin_Presentation.pptx
-The presentation provides a structured overview of the complete project workflow. It highlights the problem statement, project objectives, experimental methodology, model development, training process, and major results. It also presents important visualizations and performance comparisons between the Analytical Solution, Baseline Model, and PINN. This presentation is useful for explaining the project during a demonstration, review, or technical discussion.
+
+This presentation provides a concise overview of the AeroTwin project and its complete workflow. It covers the problem statement, objectives, methodology, model development, training, and key results. It also highlights important visualizations and performance comparisons between the Analytical Solution, Baseline Model, and PINN, making it suitable for project demonstrations, reviews, and technical discussions.
 
 ### 3. demo.html
 This file provides an offline interactive demonstration of the AeroTwin project. It allows users to adjust the time slider and observe how temperature distribution changes along the rod over time. The visualization compares three approaches: the Analytical Solution, Baseline Model, and Physics-Informed Neural Network (PINN).
