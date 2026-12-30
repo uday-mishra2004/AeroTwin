@@ -2,14 +2,15 @@
 
 **Uday Mishra | Data Associate L1 Intern | Infotact Solutions**
 
-**Project: AeroTwin – Physics-Informed Neural Network (PINN) for 1D Heat Conduction**
+### AeroTwin – Physics-Informed Neural Network (PINN) for 1D Heat Conduction
 
-AeroTwin is a Physics-Informed Neural Network (PINN)-based project focused on modeling transient heat conduction in a one-dimensional (1D) rod. The project integrates deep learning techniques with the fundamental heat equation to predict temperature distribution over time.
+AeroTwin is a Scientific Machine Learning project that uses Physics-Informed Neural Networks (PINNs) to model transient heat conduction in a one-dimensional (1D) rod. The project combines deep learning with the fundamental heat equation to predict temperature distribution across different time intervals.
 
-The project evaluates and compares three approaches: Analytical Solution, Baseline Neural Network, and Physics-Informed Neural Network (PINN). By incorporating governing physical laws into the neural network's training process, the PINN model aims to improve prediction accuracy, maintain physical consistency, and provide reliable temperature predictions, particularly beyond the observed data range.
+The project implements and compares three approaches: Analytical Solution, Baseline Neural Network, and Physics-Informed Neural Network (PINN). Unlike traditional neural networks that rely mainly on data, the PINN incorporates governing physical laws into its training process through physics-based constraints.
 
-This project demonstrates the application of scientific machine learning in solving physics-based problems by combining mathematical modeling, neural networks, and data-driven approaches.
+The primary objective is to improve prediction accuracy, ensure physical consistency, and achieve reliable temperature predictions, including in regions beyond the observed training data.
 
+This project demonstrates how Scientific Machine Learning integrates mathematical modeling, deep learning, and physical principles to solve real-world engineering problems.
 The project also includes an interactive visualization to observe temperature changes over time and analyze model performance using RMSE and PDE Residual RMSE.
 ## Explore the AeroTwin Project
 
