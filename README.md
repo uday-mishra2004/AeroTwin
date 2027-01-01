@@ -22,8 +22,7 @@ This report explains the complete AeroTwin experiment, including the problem sta
 
 ### 2. AeroTwin_Presentation.pptx
 
-This presentation provides a concise overview of the AeroTwin project and its complete workflow. It covers the problem statement, objectives, methodology, model development, training, and key results. It also highlights important visualizations and performance comparisons between the Analytical Solution, Baseline Model, and PINN, making it suitable for project demonstrations, reviews, and technical discussions.
-
+This presentation offers a structured overview of the AeroTwin project, explaining its complete workflow, from problem identification and objectives to methodology, model development, training, and performance evaluation. It showcases key visualizations and comparative analysis of the Analytical Solution, Baseline Neural Network, and Physics-Informed Neural Network (PINN), highlighting their performance, accuracy, and physical consistency. The presentation is designed to support professional project demonstrations, academic reviews, and technical discussions.
 ### 3. demo.html
 This file provides an offline interactive demonstration of the AeroTwin project. It allows users to adjust the time slider and observe how temperature distribution changes along the rod over time. The visualization compares three approaches: the Analytical Solution, Baseline Model, and Physics-Informed Neural Network (PINN).
 
