@@ -66,15 +66,15 @@ On macOS or Linux, replace `.venv\Scripts\python.exe` with `.venv/bin/python`. R
 
 ## Experiment Design
 
-The experiment uses the analytical solution `sin(pi*x) * exp(-0.1*pi^2*t)` to model heat diffusion, with zero-temperature conditions at both boundaries and an initial temperature profile that reaches its maximum at the center. Spatial position, time, and temperature are normalized for consistent model training.
+The experiment is based on the analytical solution `sin(πx) × exp(-0.1π²t)` to simulate one-dimensional transient heat diffusion. Zero-temperature boundary conditions are applied at both ends of the domain, while the initial temperature distribution reaches its maximum at the center. Spatial coordinates, time, and temperature values are normalized to ensure stable and consistent model training.
 
-Both the baseline neural network and the Physics-Informed Neural Network (PINN) use the same tanh architecture, weight initialization, 208 temperature training labels, and optimizer schedule to ensure a fair comparison. The key difference is that the PINN additionally incorporates the heat equation residual `u_t - 0.1*u_xx` at 192 randomly sampled interior points during each training step.
+Both the Baseline Neural Network and the Physics-Informed Neural Network (PINN) follow the same tanh-based architecture, weight initialization strategy, 208 temperature training labels, and optimizer schedule. This ensures a fair comparison between the two models. However, the PINN incorporates an additional physics-based constraint by minimizing the heat equation residual `u_t - 0.1u_xx` at 192 randomly sampled interior points during each training step.
 
-Temperature labels are provided within the first quarter of the time interval, while boundary conditions are enforced across the entire time domain. The PINN also uses the governing heat equation throughout the domain to incorporate physical knowledge into its learning process.
+Temperature training labels are restricted to the first quarter of the time domain, whereas boundary conditions are enforced throughout the entire simulation period. In addition, the PINN uses the governing heat equation across the domain, allowing it to learn physical relationships beyond the available temperature observations.
 
-Model performance is evaluated on a held-out 60 × 60 interior grid, with additional evaluation on a late-time slice containing 2,700 points. This setup helps assess prediction accuracy beyond the limited labeled training region.
+Model performance is assessed using a held-out 60 × 60 interior grid. An additional late-time evaluation is performed using 2,700 points to examine how effectively both models predict temperature distributions beyond the labeled training region.
 
-The experiment uses a synthetic dataset with a known thermal diffusivity coefficient, making the results reproducible and the comparison consistent. Applying this approach to real-world experimental measurements or multidimensional heat-transfer problems would require additional modeling and independent validation.
+The experiment uses a synthetic dataset with a predefined thermal diffusivity coefficient, ensuring reproducibility and a controlled comparison between the models. However, extending this methodology to real-world experimental data or multidimensional heat-transfer problems would require additional physical modeling, appropriate boundary conditions, and independent validation.
 ### 1. Initial Temperature Distribution (`t = 0.10`)
 
 To begin the demonstration, set the time slider to `t = 0.10`. At this initial stage, we can observe how heat is distributed along the entire length of the rod. As shown in the temperature distribution graph, the temperature is highest in the middle region of the rod and gradually decreases as we move towards the left and right ends.
